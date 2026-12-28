@@ -2,7 +2,7 @@
 
 [English · 英文说明](README.md)
 
-[![Code DOI](https://img.shields.io/badge/code%20DOI-10.5281%2Fzenodo.25706686-blue.svg)](https://doi.org/10.5281/zenodo.25706686) [![Report DOI](https://img.shields.io/badge/report%20DOI-10.5281%2Fzenodo.25706802-blue.svg)](https://doi.org/10.5281/zenodo.25706802)
+[![Code DOI](https://img.shields.io/badge/code%20DOI-10.5281%2Fzenodo.25706686-blue.svg)](https://doi.org/10.5281/zenodo.25706686) [![Report DOI](https://img.shields.io/badge/report%20DOI-10.5281%2Fzenodo.25706803-blue.svg)](https://doi.org/10.5281/zenodo.25706803)
 
 EM-ReconAgent 是一个基于 LangGraph 的电子显微镜 (EM) 图像分割与分析编排框架。统一的工具适配器层与 CLI 封装可驱动异构分割后端，包括 nnU-Net、PyTorch Connectomics / MedNeXt、MitoNet、micro-SAM 和 SegNeuron。仓库还包含数据准备 Skills，以及位于 [`benchmark/`](benchmark/) 的公开数据集元数据脚手架。
 
