@@ -2,7 +2,7 @@
 
 [中文说明 · Chinese](README.zh-CN.md)
 
-[![Code DOI](https://img.shields.io/badge/code%20DOI-10.5281%2Fzenodo.25706686-blue.svg)](https://doi.org/10.5281/zenodo.25706686) [![Report DOI](https://img.shields.io/badge/report%20DOI-10.5281%2Fzenodo.25706802-blue.svg)](https://doi.org/10.5281/zenodo.25706802)
+[![Code DOI](https://img.shields.io/badge/code%20DOI-10.5281%2Fzenodo.25706686-blue.svg)](https://doi.org/10.5281/zenodo.25706686) [![Report DOI](https://img.shields.io/badge/report%20DOI-10.5281%2Fzenodo.25706803-blue.svg)](https://doi.org/10.5281/zenodo.25706803)
 
 EM-ReconAgent is a LangGraph-based orchestration framework for electron
 microscopy (EM) image segmentation and analysis. A unified tool-adapter layer
