@@ -2,6 +2,8 @@
 
 [中文说明 · Chinese](README.zh-CN.md)
 
+[![Code DOI](https://img.shields.io/badge/code%20DOI-10.5281%2Fzenodo.25706686-blue.svg)](https://doi.org/10.5281/zenodo.25706686) [![Report DOI](https://img.shields.io/badge/report%20DOI-10.5281%2Fzenodo.25706802-blue.svg)](https://doi.org/10.5281/zenodo.25706802)
+
 EM-ReconAgent is a LangGraph-based orchestration framework for electron
 microscopy (EM) image segmentation and analysis. A unified tool-adapter layer
 and CLI wrappers drive heterogeneous segmentation backends, including nnU-Net,
@@ -266,6 +268,8 @@ under the Apache License 2.0. See [`LICENSE`](LICENSE), [`NOTICE`](NOTICE), and
 
 If you use this software in research, cite it using
 [`CITATION.cff`](CITATION.cff).
+
+A companion technical report, [*EM-ReconAgent: A Tool-Orchestrated Agent Framework for Electron Microscopy Segmentation Workflows*](https://doi.org/10.5281/zenodo.25706803), is available on Zenodo (concept DOI: `10.5281/zenodo.25706802`). Archived software releases are also on Zenodo (concept DOI: `10.5281/zenodo.25706686`; v0.1.0 snapshot: [`10.5281/zenodo.25706687`](https://doi.org/10.5281/zenodo.25706687)).
 
 ## Data and code availability
 
