@@ -1,0 +1,4 @@
+interface:
+  display_name: "EM Morphology Analyze"
+  short_description: "Measure and visualize EM morphology"
+  default_prompt: "Measure morphology from these instance labels in physical units and produce reusable tables and plots."

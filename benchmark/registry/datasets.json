@@ -1,0 +1,128 @@
+{
+  "schema_version": "0.1.0",
+  "datasets": [
+    {
+      "id": "cremi",
+      "name": "CREMI",
+      "tier": "A",
+      "status": "verified-core-metadata",
+      "official_page": "https://cremi.org/data/",
+      "species": ["Drosophila melanogaster"],
+      "modality": "ssTEM",
+      "source_format": "HDF5",
+      "source_axis_order": "zyx",
+      "spatial_unit": "nm",
+      "annotation_roles": ["neuron_instances", "synaptic_clefts", "pre_post_points", "partner_edges"],
+      "license": {"status": "unknown", "identifier": null, "redistribution_allowed": null, "note": "Official data page does not state a dataset license; verify before redistribution."},
+      "assets": [
+        {"id": "sample-a-cropped", "split": "train", "source_filename": "sample_A_20160501.hdf", "local_filename": "sample_A_20160501.hdf", "url": "https://cremi.org/static/data/sample_A_20160501.hdf", "approx_bytes": 183500800, "exact_bytes": 175159177, "sha256": "4c563d1b78acb2bcfb3ea958b6fe1533422f7f4a19f3e05b600bfa11430b510d", "download_policy": "manual-confirmation", "local_status": "not-bundled", "metadata_verified_on": "2026-07-14"},
+        {"id": "sample-a-plus-cropped", "split": "test", "source_filename": "sample_A+_20160601.hdf", "local_filename": "sample_A+_20160601.hdf", "url": "https://cremi.org/static/data/sample_A+_20160601.hdf", "approx_bytes": 158334976, "exact_bytes": 150796127, "sha256": "24078d2afc5d2a4f1768b0d7d33a8be21ff7516523fa69dc367dd4e02cfce2c1", "download_policy": "manual-confirmation", "local_status": "not-bundled", "metadata_verified_on": "2026-07-14", "annotation_roles": []},
+        {"id": "sample-b-cropped", "split": "train", "source_filename": "sample_B_20160501.hdf", "local_filename": "sample_B_20160501.hdf", "url": "https://cremi.org/static/data/sample_B_20160501.hdf", "approx_bytes": 175112192, "exact_bytes": 167293425, "sha256": "887e85521e00deead18c94a21ad71f278d88a5214c7edeed943130a1f4bb48b8", "download_policy": "manual-confirmation", "local_status": "not-bundled", "metadata_verified_on": "2026-07-14"},
+        {"id": "sample-b-plus-cropped", "split": "test", "source_filename": "sample_B+_20160601.hdf", "local_filename": "sample_B+_20160601.hdf", "url": "https://cremi.org/static/data/sample_B+_20160601.hdf", "approx_bytes": 159383552, "exact_bytes": 151552057, "sha256": "39021f9e1e98c4526c0d07590ddc862055fca17a897c184c9a07079c96932a7e", "download_policy": "manual-confirmation", "local_status": "not-bundled", "metadata_verified_on": "2026-07-14", "annotation_roles": []},
+        {"id": "sample-c-cropped", "split": "train", "source_filename": "sample_C_20160501.hdf", "local_filename": "sample_C_20160501.hdf", "url": "https://cremi.org/static/data/sample_C_20160501.hdf", "approx_bytes": 181403648, "exact_bytes": 173102370, "sha256": "2874496f224d222ebc29d0e4753e8c458093e1d37bc53acd1b69b19ed1ae7052", "download_policy": "manual-confirmation", "local_status": "not-bundled", "metadata_verified_on": "2026-07-14"},
+        {"id": "sample-c-plus-cropped", "split": "test", "source_filename": "sample_C+_20160601.hdf", "local_filename": "sample_C+_20160601.hdf", "url": "https://cremi.org/static/data/sample_C+_20160601.hdf", "approx_bytes": 159383552, "exact_bytes": 151769034, "sha256": "0a37a57f286c9421c99ac00034d59d558a6619740e1b01b773f66434f9b08752", "download_policy": "manual-confirmation", "local_status": "not-bundled", "metadata_verified_on": "2026-07-14", "annotation_roles": []}
+      ],
+      "source_paths": {"raw": "volumes/raw", "neuron_instances": "volumes/labels/neuron_ids", "synaptic_clefts": "volumes/labels/clefts", "annotation_locations": "annotations/locations", "partner_edges": "presynaptic_site/partners"},
+      "evidence": [{"url": "https://cremi.org/data/", "checked_on": "2026-07-14", "supports": ["format", "axis_order", "annotation_roles", "asset_sizes", "direct_assets"]}]
+    },
+    {
+      "id": "snemi3d", "name": "SNEMI3D", "tier": "A", "status": "metadata-verified",
+      "official_page": "https://snemi3d.grand-challenge.org/snemi3d/", "species": ["Mus musculus"],
+      "modality": "serial-section SEM", "source_format": "ZIP containing TIFF stacks", "source_axis_order": "zyx", "spatial_unit": "nm",
+      "voxel_size_zyx_nm": [30, 6, 6], "volume_shape_zyx": [100, 1024, 1024],
+      "annotation_roles": ["neuron_instances"],
+      "license": {"status": "verified", "identifier": "CC-BY-4.0", "redistribution_allowed": true, "note": "License stated on the official Zenodo record; attribution is required."},
+      "assets": [
+        {"id": "official-archive-v1", "split": "mixed", "source_filename": "snemi.zip", "local_filename": "snemi.zip", "url": "https://zenodo.org/records/7142003/files/snemi.zip?download=1", "approx_bytes": 204052890, "exact_bytes": 194608530, "md5": "3d25a7025f66698f33c7850ace885939", "sha256": "59b72d89e14ddd4b63c4ded7af92df55c30df70f73fc9fe1ce12ad0d3f1d316f", "download_policy": "manual-confirmation", "local_status": "not-bundled", "metadata_verified_on": "2026-07-15"}
+      ],
+      "archive_members": {
+        "train_raw": {"path": "image/train-input.tif", "shape_zyx": [100, 1024, 1024], "dtype": "uint8"},
+        "train_neuron_instances": {"path": "seg/train-labels.tif", "shape_zyx": [100, 1024, 1024], "dtype": "uint16", "value_range": [0, 400]},
+        "test_raw": {"path": "image/test-input.tif", "shape_zyx": [100, 1024, 1024], "dtype": "uint8"}
+      },
+      "evidence": [
+        {"url": "https://snemi3d.grand-challenge.org/snemi3d/", "checked_on": "2026-07-14", "supports": ["provenance", "task", "train-test-label-policy", "evaluation"]},
+        {"url": "https://zenodo.org/records/7142003", "checked_on": "2026-07-14", "supports": ["official-archive", "archive-size", "md5", "license", "doi"]}
+      ]
+    },
+    {
+      "id": "lucchi", "name": "EPFL Hippocampus (Lucchi)", "tier": "A", "status": "metadata-verified",
+      "official_page": "https://www.epfl.ch/labs/cvlab/data/data-em/", "species": ["Mus musculus"],
+      "tissue": "CA1 hippocampus", "modality": "FIB-SEM", "source_format": "multipage TIFF", "source_axis_order": "zyx", "spatial_unit": "nm",
+      "voxel_size_zyx_nm": [5, 5, 5], "annotated_subvolume_shape_zyx": [165, 768, 1024],
+      "annotation_roles": ["mitochondria_semantic"],
+      "license": {"status": "unknown", "identifier": null, "redistribution_allowed": null, "note": "The official EPFL page says the dataset is publicly available but does not state a standard license. Do not redistribute without clarification. Do not substitute Lucchi++ labels without a distinct dataset/version."},
+      "assets": [
+        {"id": "full-raw", "split": "unlabeled", "source_filename": "volumedata.tif", "local_filename": "full-volume/volumedata.tif", "url": null, "exact_bytes": 3353674357, "sha256": "d7672ff4442b903cc6b8be5368d6b3f263790f1dcba7b4bb22fdd8edf41d7624", "download_policy": "manual-confirmation", "local_status": "not-bundled", "metadata_verified_on": "2026-07-15", "shape_zyx": [1065, 1536, 2048], "dtype": "uint8", "annotation_roles": []},
+        {"id": "train-raw", "split": "train", "source_filename": "training.tif", "local_filename": "original/training.tif", "url": "https://documents.epfl.ch/groups/c/cv/cvlab-unit/www/data/%20ElectronMicroscopy_Hippocampus/training.tif", "exact_bytes": 129919357, "sha256": "4485ea71cac24cb5e336df154b0f347add7d98c9f9c402c1247654af0788b752", "download_policy": "manual-confirmation", "local_status": "not-bundled", "metadata_verified_on": "2026-07-15", "shape_zyx": [165, 768, 1024], "dtype": "uint8", "annotation_roles": []},
+        {"id": "train-groundtruth", "split": "train", "source_filename": "training_groundtruth.tif", "local_filename": "original/training_groundtruth.tif", "url": "https://documents.epfl.ch/groups/c/cv/cvlab-unit/www/data/%20ElectronMicroscopy_Hippocampus/training_groundtruth.tif", "exact_bytes": 129919357, "sha256": "4ca70cd3b24c472d142669ab96f086d4750d8c8a13b596946de1f98b1fcc8c13", "download_policy": "manual-confirmation", "local_status": "not-bundled", "metadata_verified_on": "2026-07-15", "shape_zyx": [165, 768, 1024], "dtype": "uint8", "value_set": [0, 255], "annotation_roles": ["mitochondria_semantic"]},
+        {"id": "test-raw", "split": "test", "source_filename": "testing.tif", "local_filename": "original/testing.tif", "url": "https://documents.epfl.ch/groups/c/cv/cvlab-unit/www/data/%20ElectronMicroscopy_Hippocampus/testing.tif", "exact_bytes": 129919357, "sha256": "2450a904a804164f241144b7d7170eeb7e5299b0b56de1e24d5359a27d2aa35b", "download_policy": "manual-confirmation", "local_status": "not-bundled", "metadata_verified_on": "2026-07-15", "shape_zyx": [165, 768, 1024], "dtype": "uint8", "annotation_roles": []},
+        {"id": "test-groundtruth", "split": "test", "source_filename": "testing_groundtruth.tif", "local_filename": "original/testing_groundtruth.tif", "url": "https://documents.epfl.ch/groups/c/cv/cvlab-unit/www/data/%20ElectronMicroscopy_Hippocampus/testing_groundtruth.tif", "exact_bytes": 129919357, "sha256": "44a5a46d11fd97ed6ee83dc236606692d99cf1a94c581eb8a3ac819b19f1ac6c", "download_policy": "manual-confirmation", "local_status": "not-bundled", "metadata_verified_on": "2026-07-15", "shape_zyx": [165, 768, 1024], "dtype": "uint8", "value_set": [0, 255], "annotation_roles": ["mitochondria_semantic"]}
+      ],
+      "evidence": [
+        {"url": "https://www.epfl.ch/labs/cvlab/data/data-em/", "checked_on": "2026-07-14", "supports": ["official-assets", "format", "volume-size", "voxel-size", "train-test-split", "public-availability"]},
+        {"url": "https://www.epfl.ch/labs/cvlab/software/biomedical/enclosingmito/", "checked_on": "2026-07-14", "supports": ["provenance", "publication"]}
+      ]
+    },
+    {
+      "id": "lucchi-plus", "name": "Lucchi++", "tier": "A", "status": "metadata-verified",
+      "official_page": "https://casser.io/connectomics/", "species": ["Mus musculus"],
+      "tissue": "CA1 hippocampus", "modality": "FIB-SEM", "source_format": "ZIP containing PNG stacks", "source_axis_order": "zyx", "spatial_unit": "nm",
+      "voxel_size_zyx_nm": [5, 5, 5], "volume_shape_zyx": [165, 768, 1024],
+      "image_source_dataset_id": "lucchi", "annotation_version": "lucchi-plus-v1", "annotation_roles": ["mitochondria_semantic"],
+      "license": {"status": "unknown", "identifier": null, "redistribution_allowed": null, "note": "Project states data are freely available/free and open research, but no standard dataset license identifier was found."},
+      "assets": [
+        {"id": "official-archive", "split": "mixed", "source_filename": "lucchi_pp.zip", "local_filename": "lucchi_pp.zip", "url": "https://huggingface.co/pytc/tutorial/resolve/main/mito_lucchi%2B%2B/lucchi%2B%2B.zip?download=true", "approx_bytes": 221241859, "exact_bytes": 221241859, "sha256": "d6c29c25db29780f068b40edf27918ad4af8a1ce7d699f043ed91c6b012a0637", "original_url": "https://www.casser.io/files/lucchi_pp.zip", "original_exact_bytes": 226288747, "original_md5": "32836ed26644eae4a40d372f1dc91c81", "original_sha256": "770ce9e98fc6f29c1b1a250c637e6c5125f2b5f1260e5a7687b55a79e2e8844d", "download_policy": "manual-confirmation", "local_status": "not-bundled", "metadata_verified_on": "2026-12-28"}
+      ],
+      "archive_members": {
+        "train_raw": {"path_pattern": "Lucchi++/Train_In/mask####.png", "count": 165, "shape_zyx": [165, 768, 1024], "dtype": "uint8", "matches_lucchi_original": true},
+        "train_mitochondria_semantic": {"path_pattern": "Lucchi++/Train_Out/#.png", "count": 165, "shape_zyx": [165, 768, 1024], "dtype": "uint8", "channels": 1, "value_set": [0, 255]},
+        "test_raw": {"path_pattern": "Lucchi++/Test_In/mask####.png", "count": 165, "shape_zyx": [165, 768, 1024], "dtype": "uint8", "matches_lucchi_original": true},
+        "test_mitochondria_semantic": {"path_pattern": "Lucchi++/Test_Out/#.png", "count": 165, "shape_zyxc": [165, 768, 1024, 4], "dtype": "uint8", "channels": "RGBA", "foreground_rule": "R > 0; RGB channels identical; alpha is constant 255"}
+      },
+      "comparison_to_original": {
+        "train": {"changed_voxel_fraction": 0.0138613691, "dice": 0.8902135541, "iou": 0.8021485191},
+        "test": {"changed_voxel_fraction": 0.0147313667, "dice": 0.877188, "iou": 0.7812468816}
+      },
+      "evidence": [
+        {"url": "https://casser.io/connectomics/", "checked_on": "2026-07-15", "supports": ["provenance", "expert-reannotation", "relationship-to-lucchi"], "note": "Historical metadata check. On 2026-12-28 the original site and original ZIP URL timed out with no HTTP response."},
+        {"url": "https://huggingface.co/pytc/tutorial/tree/main/mito_lucchi%2B%2B", "checked_on": "2026-12-28", "supports": ["download-mirror", "archive-size", "archive-sha256"], "note": "PyTorch Connectomics official Hugging Face mirror; HTTP 200 was measured on 2026-12-28. The mirror archive is 221241859 bytes and is not byte-identical to the original ZIP; original URL and checksums are retained on the asset as provenance."}
+      ]
+    },
+    {
+      "id": "ac3-ac4", "name": "AC3/AC4", "tier": "A", "status": "metadata-only",
+      "official_page": "https://neurodata.io/data/kasthuri15/", "species": ["Mus musculus"], "tissue": "somatosensory cortex",
+      "modality": "serial-section EM", "source_format": "ZIP package; internal formats pending verification", "source_axis_order": "pending-verification", "spatial_unit": "nm",
+      "voxel_size_zyx_nm": [29, 6, 6],
+      "volumes": {
+        "ac3": {"shape_zyx": [256, 1024, 1024]},
+        "ac4": {"shape_zyx": [100, 1024, 1024]}
+      },
+      "annotation_roles": ["neuron_instances", "synapse_annotations"],
+      "relationship_to_snemi3d": {
+        "is_superset": true,
+        "snemi3d_train": "AC4",
+        "snemi3d_test": "top 100 slices of AC3",
+        "independent_benchmark_evidence": false
+      },
+      "license": {"status": "unknown", "identifier": "ODC-By-1.0", "redistribution_allowed": null, "note": "NeuroData states that its Kasthuri2015 data are ODC-By v1.0, but the separate Harvard VAST package may carry additional terms. Confirm the terms for the exact package before redistribution."},
+      "assets": [
+        {"id": "official-vast-package", "split": "mixed", "source_filename": "AC3AC4Package.zip", "local_filename": "AC3AC4Package.zip", "url": "https://software.rc.fas.harvard.edu/lichtman/vast/AC3AC4Package.zip", "exact_bytes": null, "sha256": null, "download_policy": "manual-confirmation", "local_status": "not-bundled"}
+      ],
+      "evidence": [
+        {"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8692755/", "checked_on": "2026-07-15", "supports": ["official-package-link", "shape", "voxel-size", "human-labels", "relationship-to-snemi3d", "published-split"]},
+        {"url": "https://neurodata.io/data/kasthuri15/", "checked_on": "2026-07-15", "supports": ["source-dataset", "provenance", "license"]}
+      ]
+    },
+    {
+      "id": "mitoem", "name": "MitoEM", "tier": "A", "status": "metadata-only-until-resources",
+      "official_page": "https://mitoem.grand-challenge.org/MitoEM/", "species": ["Homo sapiens", "Rattus norvegicus"],
+      "modality": "multi-beam SEM", "source_format": "TIFF-stack", "source_axis_order": "zyx", "spatial_unit": "nm",
+      "voxel_size_zyx_nm": [30, 8, 8], "volume_shape_zyx": [1000, 4096, 4096],
+      "annotation_roles": ["mitochondria_instances"],
+      "license": {"status": "unknown", "identifier": null, "redistribution_allowed": null, "note": "Review challenge access and redistribution terms."},
+      "assets": [],
+      "evidence": [{"url": "https://mitoem.grand-challenge.org/MitoEM/", "checked_on": "2026-07-14", "supports": ["volume_shape", "voxel_size", "species", "task"]}]
+    }
+  ]
+}

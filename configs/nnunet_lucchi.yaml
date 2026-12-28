@@ -1,0 +1,38 @@
+# Lucchi++ 线粒体分割 nnUNet v2 数据集配置
+#
+# 用法:
+#   1. 转换数据: uv run python -m em_recon_agent.scripts.convert_hdf5_to_nnunet
+#   2. plan_and_preprocess / train / predict 由 agent 自动编排
+#
+# 迁移说明:
+#   修改本文件即可切换数据集/训练器/配置，无需改动代码。
+#   环境变量 nnUNet_raw/preprocessed/results 由 adapter 自动注入（基于 data_root）。
+
+dataset_name: Dataset001_Mito
+dataset_id: "001"
+description: "Lucchi++ 线粒体二值分割 (EM)"
+
+modalities:
+  "0": electron_microscopy
+
+labels:
+  background: 0
+  mitochondria: 1
+
+file_ending: .nii.gz
+spacing: [1.0, 1.0, 1.0]
+
+# === 运行参数（adapter.build_run_args 读取） ===
+trainer: NnUNetTrainer5Epochs
+plans: nnUNetPlans
+config: 3d_fullres
+fold: "all"
+
+# 自定义 Trainer 由包内 nnunet_ext_trainers/ 提供。
+# adapter 默认将该目录的绝对路径注入 nnUNet_extTrainer；无需在此重复配置。
+# 如需外部 Trainer，可在本文件设置 ext_trainer_dir（相对路径基于当前工作目录）。
+
+# 微调参数
+finetune_epochs: 50          # 微调最大训练轮数
+finetune_trainer: NnUNetTrainer5Epochs  # 微调使用的 Trainer
+finetune_config: 3d_fullres  # 微调网络配置

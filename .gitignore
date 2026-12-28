@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE and editor files
+.idea/
+.vscode/
+.qoder/
+*.swp
+*.swo
+*~
+
+# Testing and caches
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Temporary files
+temp/
+*.log
+.commit_msg.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Third-party source and local backend checkouts
+third_party/
+
+# Data, outputs, runs, checkpoints, and weights
+data/
+outputs/
+runs/
+checkpoints/
+models/
+*.ckpt
+*.pth
+*.pt
+*.npy
+*.h5
+*.hdf5
+*.tif
+*.tiff
+*.nii.gz

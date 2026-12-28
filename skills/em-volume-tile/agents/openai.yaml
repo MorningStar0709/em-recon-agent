@@ -1,0 +1,4 @@
+interface:
+  display_name: "EM Volume Tile"
+  short_description: "Tile and merge large volume EM datasets"
+  default_prompt: "Create and validate a tiling or patch-merging plan for this large volume EM dataset."

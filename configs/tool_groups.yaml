@@ -1,0 +1,42 @@
+groups:
+  - name: pytc_mito
+    description: "PyTC 线粒体推理（无需训练数据）"
+    target_structure: mitochondria
+    requires_training_data: false
+    tools:
+      - pytc_predict
+      - pytc_decode
+      - pytc_evaluate
+    env_name: pytc
+
+  - name: nnunet_mito
+    description: "nnUNet 线粒体分割（需要训练数据）"
+    target_structure: mitochondria
+    requires_training_data: true
+    tools:
+      - nnunet_predict
+    env_name: myenv
+
+  - name: segneuron_neuron
+    description: "SegNeuron EM 神经元实例分割"
+    target_structure: neuron
+    requires_training_data: true
+    tools:
+      - segneuron_predict
+    env_name: myenv
+
+  - name: sam_general
+    description: "micro-sam 通用分割（EM 线粒体专用模型）"
+    target_structure: "*"
+    requires_training_data: false
+    tools:
+      - sam_segment
+    env_name: myenv
+
+  - name: mitonet_mito
+    description: "MitoNet 线粒体分割"
+    target_structure: mitochondria
+    requires_training_data: false
+    tools:
+      - mitonet_predict
+    env_name: myenv

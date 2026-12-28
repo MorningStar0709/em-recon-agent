@@ -1,0 +1,4 @@
+interface:
+  display_name: "EM Instance Reconstruct"
+  short_description: "Reconstruct instances from EM predictions"
+  default_prompt: "Select and configure instance reconstruction from membrane, affinity, or semantic predictions."

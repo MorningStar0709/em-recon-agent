@@ -1,0 +1,39 @@
+# 数据格式转换路由表
+# 定义 from→to 的转换脚本映射
+# 按需增长：只在需要时添加新条目
+
+converters:
+  # PNG → HDF5 (PyTC)
+  - from: png_stack
+    to: hdf5
+    script: "src/em_recon_agent/scripts/convert_png_to_hdf5.py"
+    env: uv
+    eta_seconds_per_gb: 30
+
+  # HDF5 → NIfTI (nnUNet)
+  - from: hdf5
+    to: nifti
+    script: "src/em_recon_agent/scripts/convert_hdf5_to_nnunet.py"
+    env: uv
+    eta_seconds_per_gb: 45
+
+  # HDF5 → TIFF (MitoNet, micro-sam, SegNeuron)
+  - from: hdf5
+    to: tiff_stack
+    script: "src/em_recon_agent/scripts/convert_hdf5_to_tiff.py"
+    env: uv
+    eta_seconds_per_gb: 20
+
+  # NIfTI → HDF5 (PyTC)
+  - from: nifti
+    to: hdf5
+    script: "src/em_recon_agent/scripts/convert_nifti_to_hdf5.py"
+    env: uv
+    eta_seconds_per_gb: 45
+
+  # TIFF → HDF5 (PyTC)
+  - from: tiff_stack
+    to: hdf5
+    script: "src/em_recon_agent/scripts/convert_tiff_to_hdf5.py"
+    env: uv
+    eta_seconds_per_gb: 25

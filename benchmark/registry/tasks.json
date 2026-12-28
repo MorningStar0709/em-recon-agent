@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "tasks": [
+    {"id": "c1-snemi3d-neurite-instances", "status": "v0.1-runnable-target", "dataset_id": "snemi3d", "input_roles": ["raw"], "target_roles": ["neuron_instances"], "output_roles": ["neuron_instances"], "metrics": ["voi-split", "voi-merge", "adapted-rand-error"], "evidence_level": "S0", "prohibited_claims": ["pixel or instance scores alone establish biological connectivity"]},
+    {"id": "c2-snemi3d-continuity", "status": "v0.1-minimal", "dataset_id": "snemi3d", "input_roles": ["neuron_instances"], "target_roles": ["neuron_instances"], "output_roles": ["error-table"], "metrics": ["split-count", "merge-count"], "deferred_metrics": ["erl", "ted"], "evidence_level": "S0", "prohibited_claims": ["continuity metrics imply whole-brain reconstruction quality"]},
+    {"id": "c6-cremi-synaptic-clefts", "status": "v0.1-runnable-target", "dataset_id": "cremi", "input_roles": ["raw"], "target_roles": ["synaptic_clefts"], "output_roles": ["synaptic_cleft_probability", "synaptic_cleft_instances"], "metrics": ["dice", "iou", "object-f1"], "evidence_level": "S0", "prohibited_claims": ["cleft detection alone identifies synaptic partners"]},
+    {"id": "c9-lucchi-mitochondria-semantic", "status": "v0.1-runnable-target", "dataset_id": "lucchi", "input_roles": ["raw"], "target_roles": ["mitochondria_semantic"], "output_roles": ["mitochondria_semantic"], "metrics": ["dice", "iou", "foreground-volume-bias"], "evidence_level": "S0-S1", "prohibited_claims": ["semantic masks provide reliable instance counts or fission/fusion events"]},
+    {"id": "c10-lucchi-morphology", "status": "v0.1-runnable-target", "dataset_id": "lucchi", "input_roles": ["mitochondria_semantic", "voxel_metadata"], "target_roles": ["mitochondria_semantic"], "output_roles": ["morphology-table"], "metrics": ["foreground-volume-bias", "density-error", "component-size-distribution-error"], "evidence_level": "S1", "prohibited_claims": ["connected components equal biological mitochondria", "single ROI supports population or causal claims"]},
+    {"id": "c3-c4-ac3-ac4-transfer", "status": "specification-backlog", "dataset_id": "ac3-ac4"},
+    {"id": "c7-c8-cremi-partners-and-graph", "status": "specification-backlog", "dataset_id": "cremi"},
+    {"id": "c11-c12-mitoem-transfer-and-instances", "status": "specification-backlog", "dataset_id": "mitoem"}
+  ]
+}
+

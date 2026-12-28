@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "em-sciencebench"
+version = "0.1.0"
+description = "Metadata-first benchmark scaffold for volume EM"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+dependencies = ["h5py>=3.8"]
+
+[project.scripts]
+em-sciencebench = "em_sciencebench.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/em_sciencebench"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"registry" = "em_sciencebench/registry"
+"schemas" = "em_sciencebench/schemas"

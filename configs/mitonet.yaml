@@ -1,0 +1,26 @@
+# MitoNet 线粒体分割配置 (empanada-dl)
+#
+# empanada-dl 提供通用线粒体分割模型
+# 模型权重可从 Zenodo 下载或使用预训练默认值
+#
+# 用法:
+#   agent 通过 tool_hint="mitonet" 路由到此工具组
+#   adapter 读取本文件构造 CLI 命令
+
+dataset_name: mito_lucchi
+description: "Lucchi++ 线粒体分割 (MitoNet/empanada)"
+
+# CLI 配置
+input_format: "tiff_stack"
+output_format: "tiff_stack"
+
+# 运行参数
+model_path: "models/MitoNet_v1.pth"  # TorchScript 格式 (Zenodo DOI:10.5281/zenodo.6861565)
+patch_size: [128, 128, 128]
+stride: [64, 64, 64]
+seg_thr: 0.5             # 分割阈值
+min_size: 200            # 最小对象体积（体素）
+
+# 微调参数
+finetune_epochs: 100         # 微调训练轮数
+finetune_lr: 1.0e-4          # 微调学习率

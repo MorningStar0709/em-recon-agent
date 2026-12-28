@@ -1,0 +1,4 @@
+# The canonical dependency declaration is pyproject.toml.
+# Install the project and its declared runtime dependencies with:
+#   python -m pip install -e .
+-e .

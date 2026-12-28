@@ -1,0 +1,4 @@
+interface:
+  display_name: "EM Dataset Prepare"
+  short_description: "Prepare EM data for nnUNet and large models"
+  default_prompt: "Prepare a leakage-safe training and validation dataset from these volume EM images and labels."

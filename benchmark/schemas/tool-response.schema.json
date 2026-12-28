@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://em-sciencebench.local/schemas/tool-response.schema.json",
+  "title": "Agent tool response envelope",
+  "type": "object",
+  "required": ["schema_version", "ok", "result", "error", "provenance"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "ok": {"type": "boolean"},
+    "result": {},
+    "error": {"type": ["object", "null"]},
+    "provenance": {"type": "object", "required": ["tool", "timestamp"], "properties": {"tool": {"type": "string"}, "timestamp": {"type": "string", "format": "date-time"}}}
+  },
+  "additionalProperties": false
+}
+

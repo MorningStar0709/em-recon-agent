@@ -1,0 +1,4 @@
+interface:
+  display_name: "EM Segmentation Postprocess"
+  short_description: "Filter, merge, and repair EM labels"
+  default_prompt: "Plan safe filtering, merging, and repair for these volume EM segmentation labels."

@@ -1,0 +1,26 @@
+# SegNeuron 神经元分割配置
+#
+# SegNeuron 提供 EM 神经元实例分割
+# 需要预打包 conda 环境 (Connect.tar.gz) 和模型权重
+#
+# 用法:
+#   agent 通过 tool_hint="segneuron" 路由到此工具组
+#   adapter 读取本文件构造 CLI 命令
+
+dataset_name: neuron_lucchi
+description: "Lucchi++ 神经元分割 (SegNeuron)"
+
+# CLI 配置
+input_format: "tiff_stack"
+output_format: "tiff_stack"
+
+# 运行参数
+model_path: "models/SegNeuronModel.ckpt"
+config_name: "SegNeuron" # SegNeuron 内部配置文件名
+patch_size: [128, 128, 128]
+overlap: [16, 16, 16]
+
+# 微调参数
+finetune_iters: 10000        # 微调迭代数
+finetune_lr: 1.0e-4          # 微调学习率
+finetune_batch_size: 2       # 微调 batch size

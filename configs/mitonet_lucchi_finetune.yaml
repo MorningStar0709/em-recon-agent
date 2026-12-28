@@ -1,0 +1,66 @@
+# Public MitoNet_v1 fine-tuning protocol for Lucchi++.
+# Dataset images and labels are not bundled; obtain them from a public source
+# and follow the original provider's terms.
+
+dataset:
+  name: Lucchi++
+  citation: Casser et al., Fast Mitochondria Detection for Connectomics, MIDL 2020
+  citation_url: https://proceedings.mlr.press/v121/casser20a.html
+  source_note: >-
+    The official release contains separate training and test volumes. A public
+    mirror is hosted by PyTorch Connectomics at
+    https://huggingface.co/pytc/tutorial/tree/main/mito_lucchi%2B%2B.
+  expected_slices_per_volume: 165
+  image_shape_hw: [768, 1024]
+  pairing_rule: "int(re.findall(r'\\d+', p.stem)[-1])"
+  ground_truth_encoding: uint8 0/255 after Pillow convert('L')
+
+split:
+  # The official training volume is divided contiguously along z. The official
+  # test volume remains independent and is never passed to the trainer.
+  order: z
+  train_ids: [part0, part1, part2]
+  val_ids: [part3]
+  test_volume_is_independent: true
+  parts:
+    part0:
+      z_start: 0
+      z_stop_exclusive: 45
+    part1:
+      z_start: 45
+      z_stop_exclusive: 90
+    part2:
+      z_start: 90
+      z_stop_exclusive: 135
+    part3:
+      z_start: 135
+      z_stop_exclusive: 165
+
+model:
+  name: MitoNet_v1
+  url: https://zenodo.org/api/records/6861565/files/MitoNet_v1.pth/content
+  md5: b56fce28d877a3c35b7ca970cec73bc9
+
+training:
+  optimizer: Adam
+  epochs: 100
+  lr: 0.0001
+  seed: 42
+  save_every: 100
+  batch_size: 1
+  train_slices_per_volume_per_epoch: 4
+  val_slices_per_volume_per_epoch: 2
+  cudnn_deterministic: true
+  cudnn_benchmark: false
+
+evaluation:
+  default_threshold: 0.5
+  threshold_rule: probability >= threshold
+  calibrate_threshold_on_val: true
+  threshold_grid:
+    min: 0.05
+    max: 0.95
+    step: 0.005
+  calibration_metric: volume-level Dice on all configured validation parts
+  primary_metric: dice
+  aggregation: micro over all 165 held-out test slices

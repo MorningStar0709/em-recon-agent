@@ -1,0 +1,101 @@
+# Lucchi++ 线粒体分割 PyTC 配置
+# 基于 tutorials/mito_lucchi++.yaml，修改数据路径指向本地转换后的 HDF5 文件
+#
+# 用法:
+#   python scripts/main.py --config configs/lucchi_pp.yaml --mode train
+#   python scripts/main.py --config configs/lucchi_pp.yaml --mode test --checkpoint <path>
+
+experiment_name: mito_lucchi++
+description: Binary mitochondria segmentation on Lucchi++ EM dataset
+
+_base_:
+  # 相对于 PyTC 仓库根目录 (third_party/pytorch_connectomics/)
+  - connectomics/config/all_profiles.yaml
+
+save_path: outputs/mito_lucchi++
+
+default:
+  pipeline_profile: binary
+  system:
+    profile: all-gpu-cpu
+    num_workers: 4
+  model:
+    arch:
+      type: mednext
+    input_size: [112, 112, 112]
+    output_size: [112, 112, 112]
+    mednext:
+      size: S
+      kernel_size: 3
+      dim: 3d
+      checkpoint_style: outside_block
+    loss:
+      deep_supervision: false
+  data:
+    dataloader:
+      profile: cached
+      patch_size: [112, 112, 112]
+      batch_size: 4
+    augmentation:
+      profile: aug_strong
+  inference:
+    save_path: ${save_path}
+    window:
+      window_size: [112, 112, 112]
+      overlap: 0.5
+      blending: bump
+      sw_batch_size: 8
+    test_time_augmentation:
+      enabled: true
+      flip_axes: all
+  evaluation:
+    enabled: true
+    metrics: [jaccard]
+
+train:
+  data:
+    train:
+      # 数据路径（需要设置 PROJECT_ROOT 环境变量，或在 .env 中配置）
+      image: ${oc.env:PROJECT_ROOT}/data/lucchi_pp_hdf5/train_im.h5
+      label: ${oc.env:PROJECT_ROOT}/data/lucchi_pp_hdf5/train_mito.h5
+      resolution: [5, 5, 5]
+  optimization:
+    profile: warmup_cosine_lr
+    optimizer:
+      name: AdamW
+      lr: 1.0e-3
+      weight_decay: 0.01
+      betas: [0.9, 0.999]
+      eps: 1.0e-8
+    n_steps_per_epoch: 50
+    max_epochs: 10
+    precision: "16-mixed"
+    gradient_clip_val: 1.0
+    num_sanity_val_steps: 0
+
+  monitor:
+    logging:
+      scalar:
+        loss_every_n_steps: 50
+      images:
+        log_every_n_epochs: 10
+        max_images: 8
+        num_slices: 2
+    checkpoint:
+      save_top_k: 3
+      monitor: train_loss_total_epoch
+      save_last: true
+      checkpoint_filename: "{epoch:03d}-{train_loss_total_epoch:.4f}"
+
+test:
+  evaluation:
+    enabled: false
+  data:
+    test:
+      image: ${oc.env:PROJECT_ROOT}/data/lucchi_pp_hdf5/test_im.h5
+      label: ${oc.env:PROJECT_ROOT}/data/lucchi_pp_hdf5/test_mito.h5
+      resolution: [5, 5, 5]
+
+# 微调参数（adapter.fine_tune 读取）
+finetune_epochs: 50          # 微调训练轮数
+finetune_lr: 1.0e-4          # 微调学习率

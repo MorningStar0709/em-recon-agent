@@ -1,0 +1,4 @@
+interface:
+  display_name: "EM Volume Reconstruction Workflow"
+  short_description: "Orchestrate reproducible volume EM reconstruction"
+  default_prompt: "Plan and validate a reproducible computational reconstruction workflow for this volume EM dataset."

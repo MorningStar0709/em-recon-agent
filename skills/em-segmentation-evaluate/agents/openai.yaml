@@ -1,0 +1,4 @@
+interface:
+  display_name: "EM Segmentation Evaluate"
+  short_description: "Evaluate EM segmentation and synapse results"
+  default_prompt: "Evaluate these EM segmentation results with appropriate metrics, masks, and provenance."

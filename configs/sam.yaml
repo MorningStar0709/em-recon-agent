@@ -1,0 +1,23 @@
+# SAM (micro-sam) 通用分割配置
+#
+# micro-sam 内置 EM 专用模型 (vit_b_em_organelles)
+# 模型权重可自动下载（checkpoint_path 留空即可）
+#
+# 用法:
+#   agent 通过 tool_hint="sam" 路由到此工具组
+#   adapter 读取本文件构造 CLI 命令
+
+model_type: vit_b_em_organelles   # EM 线粒体专用模型
+ndim: 3                           # 3D 推理
+mode: amg                         # Automatic Mask Generator
+target_structure: "*"
+points_per_side: 32
+pred_iou_thresh: 0.88
+stability_score_thresh: 0.95
+min_mask_region_area: 100
+
+# 微调参数
+finetune_epochs: 100         # 微调训练轮数
+finetune_lr: 1.0e-5          # 微调学习率
+finetune_batch_size: 1       # 微调 batch size
+finetune_freeze: false       # 是否冻结 encoder

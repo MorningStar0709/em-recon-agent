@@ -1,0 +1,4 @@
+interface:
+  display_name: "EM Volume Convert"
+  short_description: "Convert volume EM formats with metadata checks"
+  default_prompt: "Convert this volume EM dataset safely while preserving axes, voxel size, dtype, and label semantics."

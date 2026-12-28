@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://em-sciencebench.local/schemas/dataset.schema.json",
+  "title": "EM-ScienceBench dataset card",
+  "type": "object",
+  "required": ["id", "name", "tier", "status", "annotation_roles", "license", "assets"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "name": {"type": "string", "minLength": 1},
+    "tier": {"enum": ["A", "B", "C"]},
+    "status": {"type": "string"},
+    "annotation_roles": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "license": {"type": "object", "required": ["status", "redistribution_allowed"], "properties": {"status": {"enum": ["verified", "unknown", "restricted"]}, "identifier": {"type": ["string", "null"]}, "redistribution_allowed": {"type": ["boolean", "null"]}, "note": {"type": "string"}}},
+    "assets": {"type": "array", "items": {"type": "object", "required": ["id", "url", "download_policy"], "properties": {"id": {"type": "string"}, "url": {"type": ["string", "null"]}, "approx_bytes": {"type": ["integer", "null"], "minimum": 0}, "sha256": {"type": ["string", "null"]}, "download_policy": {"enum": ["automatic", "manual-confirmation", "blocked"]}}}}
+  }
+}
+

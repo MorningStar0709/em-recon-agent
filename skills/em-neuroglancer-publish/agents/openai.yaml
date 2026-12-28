@@ -1,0 +1,4 @@
+interface:
+  display_name: "EM Neuroglancer Publish"
+  short_description: "Publish volume EM data to Neuroglancer"
+  default_prompt: "Prepare and validate CloudVolume and Neuroglancer publication for these image and label volumes."

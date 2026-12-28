@@ -1,0 +1,4 @@
+interface:
+  display_name: "EM Point Cloud Register"
+  short_description: "Register EM point clouds and meshes"
+  default_prompt: "Convert, register, and validate point clouds or meshes derived from volume EM data."
