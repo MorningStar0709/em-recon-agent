@@ -2,6 +2,8 @@
 
 [English · 英文说明](README.md)
 
+[![Code DOI](https://img.shields.io/badge/code%20DOI-10.5281%2Fzenodo.25706686-blue.svg)](https://doi.org/10.5281/zenodo.25706686) [![Report DOI](https://img.shields.io/badge/report%20DOI-10.5281%2Fzenodo.25706802-blue.svg)](https://doi.org/10.5281/zenodo.25706802)
+
 EM-ReconAgent 是一个基于 LangGraph 的电子显微镜 (EM) 图像分割与分析编排框架。统一的工具适配器层与 CLI 封装可驱动异构分割后端，包括 nnU-Net、PyTorch Connectomics / MedNeXt、MitoNet、micro-SAM 和 SegNeuron。仓库还包含数据准备 Skills，以及位于 [`benchmark/`](benchmark/) 的公开数据集元数据脚手架。
 
 ## 架构
@@ -178,6 +180,8 @@ python -m pytest tests/test_public_smoke.py tests/test_mitonet_finetune_split.py
 EM-ReconAgent 自身的代码、测试、配置与文档均按 Apache License 2.0 发布。详见 [`LICENSE`](LICENSE)、[`NOTICE`](NOTICE) 和 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
 
 如果你在研究中使用本软件，请以 [`CITATION.cff`](CITATION.cff) 引用。
+
+配套技术报告 [*EM-ReconAgent: A Tool-Orchestrated Agent Framework for Electron Microscopy Segmentation Workflows*](https://doi.org/10.5281/zenodo.25706803) 已在 Zenodo 公开（概念 DOI：`10.5281/zenodo.25706802`）。本软件的归档源码版本也托管在 Zenodo（概念 DOI：`10.5281/zenodo.25706686`；v0.1.0 快照：[10.5281/zenodo.25706687](https://doi.org/10.5281/zenodo.25706687)）。
 
 ## 数据与代码可用性
 
