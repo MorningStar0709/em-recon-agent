@@ -1,5 +1,7 @@
 # EM-ReconAgent
 
+[中文说明 · Chinese](README.zh-CN.md)
+
 EM-ReconAgent is a LangGraph-based orchestration framework for electron
 microscopy (EM) image segmentation and analysis. A unified tool-adapter layer
 and CLI wrappers drive heterogeneous segmentation backends, including nnU-Net,
